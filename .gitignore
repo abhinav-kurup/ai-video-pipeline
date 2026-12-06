@@ -1,0 +1,15 @@
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+vendor/
+outputs/*.mp4
+outputs/*.png
+outputs/*.wav
+outputs/production/
+production/out/
+production/public/audio/*.wav
+production/public/audio/*.mp3
