@@ -1,0 +1,9 @@
+# Checkpoint 002 — production source, blocked on actual rendering
+
+User explicitly rejected temporary render engines; VTK is archived and not used by the production pipeline. Rechecked network: git ls-remote github.com failed DNS; npm install failed EAI_AGAIN for registry.npmjs.org. GitHub connector could read SKILL.md and the first 100 lines of templates/bridge/Bridge.tsx and story.ts. These confirm the reference uses ThreeCanvas, frame-addressable world updates, separate ink/lens/bloom/grade passes, easing and word-timed actions. Source blob SHAs: SKILL c4564b54b081293e4d12d8ad0439bd38491258bb; Bridge a487a69d7e16c1bbac226473f410887e43101240; story 1d999ebfe6e3ea0805e5a77d4ab0274e56696227. No reference frame analysis or full clone claimed.
+
+Official docs consulted: https://www.remotion.dev/docs/three-canvas ; https://www.remotion.dev/docs/render ; https://www.remotion.dev/docs/gl-options ; https://r3f.docs.pmnd.rs/getting-started/installation .
+
+Implemented production source candidate under production/ (not a test renderer), seven compositions, assets, shot timing, frame math and resumable render script. Source syntax parsed; six Node tests pass; five existing Python checkpoint tests pass. No actual WebGL/Remotion render, full asset license audit, audio, or creative approval; no final output. Proposed versions cannot be resolved until npm works. Source is not visually validated and may require corrections. Final render script intentionally fails without installed dependencies/lockfile and real audio. No paid charges.
+
+Next action: execute npm install and clone source in a network-enabled machine; commit lockfile; render representative frames and moving shots; review against reference, fix animation/art, verify audio, then render full candidate and review. No additional substitute renderer.

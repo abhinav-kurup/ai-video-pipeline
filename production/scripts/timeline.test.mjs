@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {shots,FPS,ease,phase,pressure,validateTimings,lerp3} from '../src/timeline.mjs';
+test('seven unique shot IDs, 51 seconds, original narration',()=>{assert.equal(shots.length,7);assert.equal(new Set(shots.map(s=>s.id)).size,7);assert.equal(shots.reduce((a,s)=>a+s.frames,0),51*FPS);assert.ok(shots.every(s=>s.narration.length>30))});
+test('ease starts and ends exactly and is monotonic',()=>{assert.equal(ease(0),0);assert.equal(ease(1),1);for(let i=1;i<=100;i++)assert.ok(ease(i/100)>=ease((i-1)/100))});
+test('phase validates frame bounds and seeks deterministically',()=>{assert.equal(phase(29,30),1);const first=phase(17,30);phase(5,30);assert.equal(phase(17,30),first);assert.throws(()=>phase(30,30));assert.throws(()=>phase(-1,30))});
+test('pressure example shows matching ideal local interference only',()=>{for(let i=0;i<50;i++){const x=i/10;assert.equal(pressure(x,2,1).residual,0);const p=pressure(x,2,.65);assert.ok(Math.abs(p.residual)<=Math.abs(p.incident)+1e-10)}});
+test('timing contract rejects wrong order, missing entries and invalid lengths',()=>{assert.deepEqual(validateTimings(shots),shots);assert.throws(()=>validateTimings(shots.slice(1)));assert.throws(()=>validateTimings([{...shots[0],frames:0},...shots.slice(1)]));assert.throws(()=>validateTimings([...shots].reverse()))});
+test('camera interpolation has exact end points',()=>{assert.deepEqual(lerp3([1,2,3],[4,5,6],0),[1,2,3]);assert.deepEqual(lerp3([1,2,3],[4,5,6],1),[4,5,6])});

@@ -1,0 +1,1 @@
+"""Tech Shorts Studio prototype."""

@@ -1,0 +1,3 @@
+Production audio gate — no silent video or placeholder speech is accepted.
+
+Required files: `mix.wav` (48 kHz, mastered narration, original/licensed sound design; exact duration), `timings.json` (array of seven objects `{ "id": "A01", "frames": 150 }` through A07, actual timing at 30fps), plus editorial word timing and asset/license records. The example frame count is illustrative only. Record or synthesize natural narration, edit and verify timings, align action to words and mix ambience/score before rendering. The pipeline refuses to export without the actual mix and matching timing file. No paid API fallback.
